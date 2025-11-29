@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSRMS Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="container nav-container">
+                <div class="nav-logo">
+                    <h2><a href="index.html">SSRMS</a></h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                    <li><a href="results.html" class="nav-link">Results</a></li>
+                    <li><a href="profile.html" class="nav-link">Profile</a></li>
+                    <li><a href="#" id="logoutBtn" class="nav-link">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <h1>Welcome, <span id="userName">User</span></h1>
+                <p id="userRole">Role: Loading...</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Students</h3>
+                    <p class="stat-number" id="studentCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Teachers</h3>
+                    <p class="stat-number" id="teacherCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-book"></i>
+                    <h3>Subjects</h3>
+                    <p class="stat-number" id="subjectCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Results Processed</h3>
+                    <p class="stat-number" id="resultCount">0</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="dashboard-actions">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <div class="action-card" id="manageStudents">
+                        <i class="fas fa-user-plus"></i>
+                        <h3>Manage Students</h3>
+                        <p>Add, edit, or remove student records</p>
+                    </div>
+                    <div class="action-card" id="manageTeachers">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Manage Teachers</h3>
+                        <p>Add, edit, or remove teacher accounts</p>
+                    </div>
+                    <div class="action-card" id="enterMarks">
+                        <i class="fas fa-pen"></i>
+                        <h3>Enter Marks</h3>
+                        <p>Input student marks for various subjects</p>
+                    </div>
+                    <div class="action-card" id="generateReports">
+                        <i class="fas fa-file-export"></i>
+                        <h3>Generate Reports</h3>
+                        <p>Create report cards and summaries</p>
+                    </div>
+                    <div class="action-card" id="viewResults">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>View Results</h3>
+                        <p>Check student performance and grades</p>
+                    </div>
+                    <div class="action-card" id="systemSettings">
+                        <i class="fas fa-cogs"></i>
+                        <h3>System Settings</h3>
+                        <p>Configure grading systems and preferences</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <h2>Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <p>New student registered: John Doe</p>
+                        <span class="activity-time">2 hours ago</span>
+                    </div>
+                    <div class="activity-item">
+                        <p>Mathematics marks updated for Class 10A</p>
+                        <span class="activity-time">5 hours ago</span>
+                    </div>
+                    <div class="activity-item">
+                        <p>Report card generated for Sarah Johnson</p>
+                        <span class="activity-time">1 day ago</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Smart Student Result Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fetch user from localStorage
+            const user = JSON.parse(localStorage.getItem('currentUser')) || { username: 'Guest', role: 'student' };
+            document.getElementById('userName').textContent = user.username;
+            document.getElementById('userRole').textContent = 'Role: ' + user.role.charAt(0).toUpperCase() + user.role.slice(1);
+
+            // Update Stats (mock data)
+            const stats = {
+                studentCount: user.role === 'admin' ? 245 : (user.role === 'teacher' ? 35 : 1),
+                teacherCount: user.role === 'admin' ? 15 : 'N/A',
+                subjectCount: user.role === 'admin' ? 12 : (user.role === 'teacher' ? 4 : 6),
+                resultCount: user.role === 'admin' ? 1247 : (user.role === 'teacher' ? 210 : 12)
+            };
+            document.getElementById('studentCount').textContent = stats.studentCount;
+            document.getElementById('teacherCount').textContent = stats.teacherCount;
+            document.getElementById('subjectCount').textContent = stats.subjectCount;
+            document.getElementById('resultCount').textContent = stats.resultCount;
+
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login.html';
+            });
+
+            // Quick actions alert
+            document.querySelectorAll('.action-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    alert(`Action: ${this.querySelector('h3').textContent}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
